@@ -9,7 +9,7 @@ return {
     "Hashi. Bazu. +3",
     "Hashishin Tayt +3",
     "Hashi. Basmak +3",
-    "Assim. Shalwar +2",
+    "Assim. Shalwar +3",
     "Assim. Jubbah +3",
     "Assim. Bazu. +2",
     "Assim. Keffiyeh +2",
