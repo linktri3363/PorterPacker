@@ -13,7 +13,7 @@ return {
     "Beck. Spats +3",
     "Beck. Pigaches +3",
     "Convoker's Horn +2",
-    "Con. Doublet +2",
+    "Con. Doublet +3",
     "Convo. Bracers +2",
     "Convo. Spats +2",
     "Convo. Pigaches +2",
