@@ -12,7 +12,6 @@ return {
 	"Jhakri Coronal +2",
 	"Jhakri Robe +2",
 	"Jhakri Cuffs +2",
-	"Jhakri Slops +2",
 	"Jhakri Pigaches +2",
 	"Mall. Chapeau +2",
 	"Mallquis Saio +2",

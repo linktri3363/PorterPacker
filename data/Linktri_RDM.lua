@@ -1,9 +1,4 @@
 return {
-    "Mummu Bonnet +2",
-    "Mummu Jacket +2",
-    "Mummu Wrists +2",
-    "Mummu Kecks +2",
-    "Mummu Gamash. +2",
     "Lethargy Chappel +3",
     "Lethargy Sayon +3",
     "Leth. Ganth. +3",

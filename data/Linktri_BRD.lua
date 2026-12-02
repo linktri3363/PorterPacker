@@ -1,12 +1,7 @@
 return {
     "Inyanga Tiara +2",
     "Inyanga Jubbah +2",
-    "Inyan. Dastanas +2",
     "Inyanga Shalwar +2",
-    "Inyan. Crackows +2",
-    "Aya. Zucchetto +2",
-    "Ayanmo Corazza +2",
-    "Aya. Manopolas +2",
     "Aya. Cosciales +2",
     "Aya. Gambieras +2",
     "Fili Manchettes +3",

@@ -1,9 +1,5 @@
 return {
     "Mummu Bonnet +2",
-    "Mummu Jacket +2",
-    "Mummu Wrists +2",
-    "Mummu Kecks +2",
-    "Mummu Gamash. +2",
     "Horos Tiara +4",
     "Horos Toe Shoes +4",
     "Maculele Tiara +3",

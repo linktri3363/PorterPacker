@@ -1,10 +1,5 @@
 return {
-    "Inyanga Tiara +2",
     "Inyanga Jubbah +2",
-    "Inyan. Dastanas +2",
-    "Inyanga Shalwar +2",
-    "Inyan. Crackows +2",
-    "Inyanga Ring",
     "Xoanon",
 	"Khonsu",
     "Beckoner's Horn +3",
