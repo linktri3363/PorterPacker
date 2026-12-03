@@ -4,7 +4,7 @@ return {
     "Pitre Dastanas +3",
     "Pitre Churidars +3",
     "Pitre Babouches +3",
-    "Foire Taj +3",
+    "Foire Taj +4",
     "Foire Tobe +4",
     "Foire Dastanas +4",
     "Foire Churidars +4",
