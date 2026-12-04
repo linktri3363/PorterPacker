@@ -13,7 +13,7 @@ return {
     "Laksa. Frac +1",
     "Laksa. Gants +2",
     "Laksa. Trews +1",
-    "Laksa. Bottes +1",
+    "Laksa. Bottes +2",
     "Lanun Tricorne +3",
     "Lanun Frac +3",
     "Lanun Gants +3",
