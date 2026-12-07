@@ -11,7 +11,7 @@ return {
     "Chass. Bottes +3",
     "Laksa. Tricorne +2",
     "Laksa. Frac +3",
-    "Laksa. Gants +2",
+    "Laksa. Gants +3",
     "Laksa. Trews +2",
     "Laksa. Bottes +2",
     "Lanun Tricorne +3",
