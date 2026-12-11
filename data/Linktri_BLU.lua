@@ -22,4 +22,5 @@ return {
     "Loquac. Earring",
     "Oshasha's Treatise",
     "Shedir Seraweels",
+    "Sibyl Scarf",
 }
