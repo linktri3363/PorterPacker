@@ -7,8 +7,8 @@ return {
     "Acad. Bracers +4",
     "Acad. Pants +4",
 	"Acad. Loafers +4",
-    "Peda. M.Board +3",
-    "Peda. Gown +3",
+    "Peda. Mortar. +4",
+    "Peda. Gown +3",  -- change to "Peda. Gown +4" when you get it
     "Peda. Bracers +4",
     "Peda. Pants +4",
     "Peda. Loafers +4",
