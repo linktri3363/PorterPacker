@@ -9,7 +9,7 @@ return {
     "Chasseur's Gants +3",
     "Chas. Culottes +3",
     "Chass. Bottes +3",
-    "Laksa. Tricorne +2",
+    "Laksa. Tricorne +3",
     "Laksa. Frac +3",
     "Laksa. Gants +3",
     "Laksa. Trews +3",
