@@ -1,4 +1,5 @@
 return {
+    "Drepanum",
     "Heath. Bur. +3",
     "Heath. Cuirass +3",
     "Heath. Gauntlets +3",
