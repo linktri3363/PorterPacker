@@ -1,4 +1,5 @@
 return {
+    "Mirage Stole +2",
     "Luhlaza Charuqs +3",
     "Luh. Keffiyeh +3",
     "Luhlaza Jubbah +3",

@@ -1,4 +1,5 @@
 return {
+    "Argute Stole +2",
     "Jhakri Robe +2",
     "Mall. Chapeau +2",
     "Mallquis Cuffs +2",
