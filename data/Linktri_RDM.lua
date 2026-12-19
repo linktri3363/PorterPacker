@@ -27,4 +27,5 @@ return {
 	"Wh. Rarab Cap +1",
 	"Ayanmo Corazza +2",
 	"Aya. Manopolas +2",
+	"Sibyl Scarf",
 }
