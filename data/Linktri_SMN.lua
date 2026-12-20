@@ -1,7 +1,5 @@
 return {
     "Inyanga Jubbah +2",
-    "Xoanon",
-	"Khonsu",
     "Beckoner's Horn +3",
     "Beck. Doublet +3",
     "Beck. Bracers +3",

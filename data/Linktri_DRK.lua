@@ -10,7 +10,6 @@ return {
 	"Igno. Flan. +1",
 	"Igno. Gauntlets +1",
 	"Igno. Sollerets +1",
-	"Khonsu",
 	"Fall. Burgeonet +3",
 	"Fall. Cuirass +3",
 	"Fall. Fin. Gaunt. +3",

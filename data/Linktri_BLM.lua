@@ -15,7 +15,6 @@ return {
     "Jhakri Pigaches +2",
     "Mall. Chapeau +2",
     "Mallquis Clogs +2",
-    "Xoanon",
     "Wicce Petasos +3",
     "Wicce Coat +3",
     "Wicce Gloves +3",

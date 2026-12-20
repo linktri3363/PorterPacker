@@ -22,6 +22,7 @@ return {
 	"Naegling",
 	"Tauret",
 	"Maxentius",
+	"Ullr",
 	"Twilight Cape",
 	"Twilight Cloak",
 	"Wh. Rarab Cap +1",
