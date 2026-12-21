@@ -1,6 +1,6 @@
 _addon.name = 'PorterPacker'
 _addon.author = 'Ivaar, Linktri'
-_addon.version = '0.0.1.09'
+_addon.version = '0.0.1.10'
 _addon.commands = {'porterpacker','packer','po'}
 
 -- LINKTRI MODIFICATION (2026-07-05): Merged continuous ("all") mode from Gimlic's fork (v0.0.1.02).
@@ -48,6 +48,9 @@ _addon.commands = {'porterpacker','packer','po'}
 -- SLIP_HOME_BAG (Satchel). Any slip that can't be put back is named in chat.
 -- Also fixed: 'pack all' with a job file lost the file filter after its first trade and could
 -- go on to store gear that isn't in the file.
+-- LINKTRI MODIFICATION (2026-12-20, v0.0.1.10): 'stow' command toggles STOW_RETRIEVED in game
+-- (//po stow, //po stow on, //po stow off). The choice is saved to data/settings.xml and
+-- survives reloads; STOW_RETRIEVED below is only the default for a fresh install.
 
 -- DEBUG MODE: Set to true to enable debug logging, false to disable
 local DEBUG_MODE = false
@@ -104,6 +107,12 @@ local bag_priority = {
 -- Gimlic's original behavior). false = retrieved gear stays in inventory, and unpacking stops
 -- with a warning when inventory fills.
 local STOW_RETRIEVED = false
+
+-- LINKTRI MODIFICATION (v0.0.1.10): the in-game 'stow' toggle is saved here and overrides the
+-- default above. Delete data/settings.xml to go back to the default.
+local config = require('config')
+local settings = config.load({stow_retrieved = STOW_RETRIEVED})
+STOW_RETRIEVED = settings.stow_retrieved == true
 
 -- LINKTRI MODIFICATION (v0.0.1.08): after an unpack/repack finishes, run DressUp's
 -- '//du lockstyle', which applies /lockstyleset <main job ID> (WAR=1 ... RUN=22) and lets the
@@ -1066,6 +1075,30 @@ windower.register_event('addon command', function(...)
         DEBUG_MODE = false
         notice('Debug mode DISABLED')
         return
+    elseif commands[1] == 'stow' then
+        -- LINKTRI MODIFICATION (v0.0.1.10): toggle stowing retrieved gear into Wardrobes
+        if arg2 == 'on' or arg2 == 'true' then
+            STOW_RETRIEVED = true
+        elseif arg2 == 'off' or arg2 == 'false' then
+            STOW_RETRIEVED = false
+        elseif arg2 == nil or arg2 == 'toggle' then
+            STOW_RETRIEVED = not STOW_RETRIEVED
+        elseif arg2 ~= 'status' then
+            warning('Usage: //po stow [on|off|status]')
+            return
+        end
+        if arg2 ~= 'status' then
+            settings.stow_retrieved = STOW_RETRIEVED
+            config.save(settings)
+        end
+        if STOW_RETRIEVED then
+            notice('Stow ON: "all" unpack/repack moves retrieved gear into Wardrobes (7, 6, 5, 4, 3, 2, 1, 8).')
+        else
+            notice('Stow OFF: retrieved gear stays in inventory.')
+        end
+        if running then
+            notice('A run is in progress; the new setting applies from its next trade.')
+        end
     elseif commands[1] == 'reset' then
         -- LINKTRI MODIFICATION (v0.0.1.07): manual escape hatch for a stuck state
         reset_state()
@@ -1086,7 +1119,8 @@ windower.register_event('addon command', function(...)
         notice(' pack everything | ev                    - stores every storable item from inventory, Wardrobes and Satchel/Sack/Case (no file)')
         notice(' unpack | retrieve | u [file] [all|a]    - retrieves matching items in the file from a porter moogle. file defaults to Name_JOB.lua or JOB.lua')
         notice(' repack | swap | r [file] [all|a]        - stores inventory items not in the file and retrieves matching items. file defaults to Name_JOB.lua or JOB.lua')
-        notice(' "all" pulls slips from Satchel/Sack/Case and stores from Wardrobes; retrieved items stay in inventory (STOW_RETRIEVED)')
+        notice(' stow [on|off|status]                    - toggles moving retrieved gear into Wardrobes in "all" mode (now '..(STOW_RETRIEVED and 'ON' or 'OFF')..', saved)')
+        notice(' "all" pulls slips from Satchel/Sack/Case and stores from Wardrobes; retrieved gear goes to Wardrobes only with stow on')
         notice(' unpack/repack finish by running //du lockstyle (job lockstyle set via DressUp) - LOCKSTYLE_AFTER_UNPACK')
         notice(' Keybinds: Ctrl+Alt+P = pack all | Ctrl+Alt+U = unpack all | Ctrl+Alt+R = repack all (edit KEYBINDS table to change)')
     elseif commands[1] == 'export' or commands[1] == 'exp' then

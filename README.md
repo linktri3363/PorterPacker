@@ -36,6 +36,7 @@ Aliases: `//porterpacker`, `//packer`, `//po`
 | `repack [file] [all]` | `swap`, `r` | Store inventory items *not* in the file, then retrieve items that *are*. The "swap to this job's kit" command. |
 | `pack everything` | `p ev` | Continuous store of **every** storable item from inventory, Wardrobes, and Satchel/Sack/Case. No data file needed. |
 | `export [file] [all]` | `exp` | Export storable items to a data file (one line per item). With `all`, scans every accessible bag instead of just inventory. |
+| `stow [on\|off\|status]` | | Toggle moving retrieved gear into Wardrobes during "all" unpack/repack. No argument flips it. Saved to `data/settings.xml`, so it survives reloads. |
 | `reset` | | Clear a stuck "busy" state and stop a running continuous pass. |
 | `debug` / `debugon` / `debugoff` | | Debug info dump / enable / disable debug logging. |
 | `help` | | Command summary. |
@@ -93,7 +94,8 @@ At the top of `PorterPacker.lua`:
 - **`DEBUG_MODE`** (default `false`) — verbose logging of the packet state machine,
   zone/menu discovery, and continuous-mode progress. Toggle live with
   `//po debugon` / `//po debugoff`.
-- **`STOW_RETRIEVED`** (default `false`) — when `false`, retrieved gear stays in
+- **`STOW_RETRIEVED`** (default `false`; change it in game with `//po stow`, which is saved and
+  overrides this default) — when `false`, retrieved gear stays in
   inventory; unpacking stops with a warning if inventory fills (free space and run it
   again to continue). When `true`, retrieved gear is stowed into Wardrobes in
   `bag_priority` order (7 → 6 → 5 → 4 → 3 → 2 → 1 → 8), Gimlic's original behavior.
