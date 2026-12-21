@@ -12,9 +12,9 @@ return {
     "Hattori Kyahan +3",
     "Hachi. Hatsu. +1",
     "Hachi. Chain. +1",
-    "Hachiya Tekko +1",
-    "Hachi. Hakama +1",
-    "Hachi. Kyahan +1",
+    "Hachiya Tekko +2",  -- was Hachiya Tekko +1
+    "Hachiya Hakama +2", -- was Hachi. Hakama +1
+    "Hachiya Kyahan +2", -- was Hachi. Kyahan +1
 	"Mochi. Chainmail +3",
     "Mochi. Hakama +3",
     "Mochi. Hatsuburi +3",
