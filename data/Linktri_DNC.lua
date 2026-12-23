@@ -13,7 +13,6 @@ return {
     "Maxixi Tights +4",
     "Maxixi Toe Sh. +4",
     "Horos Casaque +4",
-    "Duty Cyclas",
     "Horos Bangles +4",
     "Horos Tights +4",
 	"Tauret",
