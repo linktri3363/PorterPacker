@@ -5,7 +5,7 @@ return {
     "Heath. Gauntlets +3",
     "Heath. Flanchard +3",
     "Heath. Sollerets +3",
-	"Igno. Burgeonet +1",
+	"Ig. Burgeonet +2", -- was Igno. Burgeonet +1
 	"Igno. Cuirass +1",
 	"Igno. Flan. +1",
 	"Igno. Gauntlets +1",
