@@ -1,3 +1,7 @@
+> [!CAUTION]
+> # 🛑 DO NOT CONTACT ME IN GAME ABOUT THIRD-PARTY CONTENT OR ADD-ONS 🛑
+> **This means no tells, no party chat, no linkshell chat. Do not bring it up in game at all.**
+
 # PorterPacker (Linktri build)
 
 A Windower 4 addon that automates storing and retrieving gear with the Porter Moogle
@@ -5,7 +9,7 @@ using Storage Slips. This build merges Gimlic's continuous-mode fork (v0.0.1.02)
 Ivaar's base (v0.0.0.8) with Linktri's debug instrumentation, keypress-based store
 confirmation, keybinds, and timing/behavior fixes.
 
-**Current version:** 0.0.1.09
+**Current version:** 0.0.1.10
 
 ## Lineage
 
@@ -145,6 +149,8 @@ restored from the commit history.
 
 ## Changelog
 
+- **0.0.1.10** — New `//po stow [on|off|status]` command turns stowing retrieved gear into
+  Wardrobes on or off in game. Saved to `data/settings.xml`.
 - **0.0.1.09** — Slips reliably go back to Satchel/Sack/Case. Returns used to check
   inventory once, right after a trade, while the slip could still be locked by the
   Porter's menu or in transit, and then silently do nothing; a slip that landed late
