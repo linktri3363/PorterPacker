@@ -2,8 +2,8 @@ return {
     "Wh. Rarab Cap +1",
 	"Shining One",
 	"Vishap Armet +1",
-	"Vishap Brais +1",
-	"Vishap F. G. +1",
+	"Vishap Brais +2", -- was Vishap Brais +1
+	"Vishap F. G. +2", -- was Vishap F. G. +1
 	"Vishap Greaves +1",
 	"Vishap Mail +2", -- was Vishap Mail +1
 	"Wyrm Armet +1",
