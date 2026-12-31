@@ -5,7 +5,7 @@ return {
 	"Vishap Brais +1",
 	"Vishap F. G. +1",
 	"Vishap Greaves +1",
-	"Vishap Mail +1",
+	"Vishap Mail +2", -- was Vishap Mail +1
 	"Wyrm Armet +1",
 	"Wyrm Mail +1",
 	"Wyrm Brais +1",
