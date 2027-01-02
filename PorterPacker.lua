@@ -1,7 +1,12 @@
 _addon.name = 'PorterPacker'
 _addon.author = 'Ivaar, Linktri'
-_addon.version = '0.0.1.11'
+_addon.version = '1.7.0'
 _addon.commands = {'porterpacker','packer','po'}
+
+-- VERSIONING (2027-01-01): renumbered to semantic versions (MAJOR.MINOR.PATCH). 1.0.0 is the Linktri base
+-- once the core worked everywhere (Odyssey Lobby support, keypress store confirmation); the old 0.0.1.x
+-- numbers counted edits. Old -> new: 0.0.1.03 = 1.1.0, .04 = 1.1.1, .05 = 1.2.0, .06 = 1.3.0, .07 = 1.4.0,
+-- .08 = 1.5.0, .09 = 1.5.1, .10 = 1.6.0, .11 = 1.7.0. The tags below keep their original numbers.
 
 -- LINKTRI MODIFICATION (2026-07-05): Merged continuous ("all") mode from Gimlic's fork (v0.0.1.02).
 -- Continuous mode pulls storage slips from Satchel/Sack/Case, shuttles storable items from the

@@ -9,7 +9,9 @@ using Storage Slips. This build merges Gimlic's continuous-mode fork (v0.0.1.02)
 Ivaar's base (v0.0.0.8) with Linktri's debug instrumentation, keypress-based store
 confirmation, keybinds, and timing/behavior fixes.
 
-**Current version:** 0.0.1.10
+**Current version:** 1.7.0
+
+Versions follow [semantic versioning](https://semver.org): the last number goes up for bug fixes, the middle one for new features, and the first one only for changes that break existing data files or keybinds. Before January 2027 the addon was numbered 0.0.1.x, which counted edits rather than releases; the changelog shows both numbers.
 
 ## Lineage
 
@@ -142,16 +144,17 @@ starting file with `//po export` (inventory only) or `//po export all` (all bags
 
 ## Rolling back
 
-Version 0.0.1.06 is preserved on the
+Version 1.3.0 (formerly 0.0.1.06) is preserved on the
 [`v0.0.1.06-backup`](https://github.com/linktri3363/PorterPacker/tree/v0.0.1.06-backup)
 branch. Download `PorterPacker.lua` from there to roll back. Later versions can be
 restored from the commit history.
 
 ## Changelog
 
-- **0.0.1.10** — New `//po stow [on|off|status]` command turns stowing retrieved gear into
+- **1.7.0** (2027-01-01) — Crafting gear lists (`data/<Name>_CRAFT_<Craft>.lua`). Hold Ctrl+Alt+U and tap the craft's letter to unpack a craft's gear; Ctrl+Alt+P packs crafting gear first, then job gear. Ctrl+Alt+U alone now fires when you let go of U. New `//po craft <name>`. Unpacking a crafting list skips the DressUp lockstyle step.
+- **1.6.0** (was 0.0.1.10) — New `//po stow [on|off|status]` command turns stowing retrieved gear into
   Wardrobes on or off in game. Saved to `data/settings.xml`.
-- **0.0.1.09** — Slips reliably go back to Satchel/Sack/Case. Returns used to check
+- **1.5.1** (was 0.0.1.09) — Slips reliably go back to Satchel/Sack/Case. Returns used to check
   inventory once, right after a trade, while the slip could still be locked by the
   Porter's menu or in transit, and then silently do nothing; a slip that landed late
   during unpack was neither traded nor returned; and nothing cleaned up after a normal
@@ -160,9 +163,9 @@ restored from the commit history.
   inventory), and any slip that can't be put back is named. Also fixed: `pack all` with a
   job file lost the file filter after its first trade and could store gear that isn't in
   the file.
-- **0.0.1.08** — After an unpack/repack finishes, runs DressUp's `//du lockstyle` to apply
+- **1.5.0** (was 0.0.1.08) — After an unpack/repack finishes, runs DressUp's `//du lockstyle` to apply
   the job's lockstyle set (`LOCKSTYLE_AFTER_UNPACK`).
-- **0.0.1.07** — Code-review fixes. Re-entrancy guard (a double keybind press could start
+- **1.4.0** (was 0.0.1.07) — Code-review fixes. Re-entrancy guard (a double keybind press could start
   two parallel runs). Trade watchdog plus zone-change reset (a trade with no menu
   response left the addon stuck at "busy state: 1" until reload); new `reset` command.
   Every continuous-mode exit now clears `original_retrieve` (a stale list made the next
@@ -176,23 +179,24 @@ restored from the commit history.
   removed. Fixed four misspelled names in the DRG/RDM/SCH/WHM data files, and renamed
   `gitignore` to `.gitignore`.
 
-- **0.0.1.06** — Added `STOW_RETRIEVED` setting (default off): retrieved gear stays
+- **1.3.0** (was 0.0.1.06) — Added `STOW_RETRIEVED` setting (default off): retrieved gear stays
   in inventory; clean stop with warning when inventory fills mid-retrieve.
-- **0.0.1.05** — Added addon-managed keybinds (Ctrl+Alt+P/U/R), bound on load and
+- **1.2.0** (was 0.0.1.05) — Added addon-managed keybinds (Ctrl+Alt+P/U/R), bound on load and
   released on unload; help text updated.
-- **0.0.1.04** — Retimed continuous mode: all sleeps gated on actual work;
+- **1.1.1** (was 0.0.1.04) — Retimed continuous mode: all sleeps gated on actual work;
   `put_away_items` exits immediately when idle instead of retrying 4×1s (pack runs
   previously wasted ~6–10s of sleeps per slip).
-- **0.0.1.03** — Merged Gimlic's continuous mode onto the Linktri/Ivaar base. Kept
+- **1.1.0** (was 0.0.1.03) — Merged Gimlic's continuous mode onto the Linktri/Ivaar base. Kept
   the 0x0D keypress store confirmation; did not port the 0x0C packet rewrite. Fixed
   in the ported code: `original_retrieve` local-shadowing bug (the don't-restore
   filter was permanently inert), global `i` leak in the retrieve loop, file-level
   `slip_used` moved into its loop, nil guard before slip `retrieve_items` call.
-- **Earlier (Linktri base)** — Debug system, Odyssey Lobby zone support
-  ([279]/[298] = 13), keypress-based auto-confirmation for stores.
+- **1.0.0** (Linktri base) — Core working everywhere: Odyssey Lobby zone support
+  ([279]/[298] = 13), keypress-based auto-confirmation for stores (with the moogle's own
+  storage message), debug system.
 
 
-## Crafting gear (v0.0.1.11)
+## Crafting gear (added in 1.7.0)
 
 Crafting gear has its own lists: `data/<Name>_CRAFT_<Craft>.lua` (for example `Linktri_CRAFT_Cooking.lua`).
 
