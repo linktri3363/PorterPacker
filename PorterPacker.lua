@@ -51,11 +51,12 @@ _addon.commands = {'porterpacker','packer','po'}
 -- LINKTRI MODIFICATION (2026-12-20, v0.0.1.10): 'stow' command toggles STOW_RETRIEVED in game
 -- (//po stow, //po stow on, //po stow off). The choice is saved to data/settings.xml and
 -- survives reloads; STOW_RETRIEVED below is only the default for a fresh install.
--- LINKTRI MODIFICATION (2027-01-01, v0.0.1.11): crafting gear. Ctrl+Alt+C, then the craft's letter
--- (A Alchemy, B Bonecraft, C Clothcraft, K Cooking, F Fishing, G Goldsmithing, L Leathercraft,
--- S Smithing, W Woodworking) unpacks data/Name_CRAFT_<Craft>.lua. Until that gear is packed again,
--- Ctrl+Alt+P ('pack all' with no file) packs the crafting list instead of the job file. Also new:
--- 'craft <name>' command, and the DressUp lockstyle step now only runs after unpacking a job file.
+-- LINKTRI MODIFICATION (2027-01-01, v0.0.1.11): crafting gear. Hold Ctrl+Alt+P and press the craft's
+-- letter (A Alchemy, B Bonecraft, C Clothcraft, K Cooking, F Fishing, G Goldsmithing, L Leathercraft,
+-- S Smithing, W Woodworking) to unpack data/Name_CRAFT_<Craft>.lua. Ctrl+Alt+P on its own packs, on
+-- release of P; while crafting gear is out it packs the crafting list first, and the next Ctrl+Alt+P
+-- packs the job file. Also new: 'craft <name>' command; the DressUp lockstyle step now only runs
+-- after unpacking a job file.
 
 -- DEBUG MODE: Set to true to enable debug logging, false to disable
 local DEBUG_MODE = false
@@ -136,13 +137,13 @@ local TRADE_STALL_TIMEOUT = 15
 -- so 'pack all' / 'unpack all' / 'repack all' use the default job file (Name_JOB.lua or
 -- JOB.lua) and will abort with an error if no file exists for the current job.
 local KEYBINDS = {
-    ['^!p'] = 'po pack all',      -- Ctrl+Alt+P : store job-file items from inventory + wardrobes
+    -- Ctrl+Alt+P (pack all) is handled by the keyboard event below instead of a bind (v0.0.1.11), so that
+    -- Ctrl+Alt+P+<craft letter> can unpack crafting gear. It packs when you let go of P.
     ['^!u'] = 'po unpack all',    -- Ctrl+Alt+U : retrieve job-file items into inventory
     ['^!r'] = 'po repack all',    -- Ctrl+Alt+R : store non-file items, retrieve file items
-    ['^!c'] = 'po craftkey',      -- Ctrl+Alt+C, then a craft letter : unpack that craft's gear (v0.0.1.11)
 }
 
--- LINKTRI MODIFICATION (v0.0.1.11): Ctrl+Alt+C chord letters -> crafting list names
+-- LINKTRI MODIFICATION (v0.0.1.11): Ctrl+Alt+P+<letter> -> crafting list names
 -- (data/Name_CRAFT_<name>.lua). Cooking is K because C is Clothcraft.
 local CRAFT_KEYS = {
     [0x1E] = 'Alchemy',      -- A
@@ -155,9 +156,7 @@ local CRAFT_KEYS = {
     [0x1F] = 'Smithing',     -- S
     [0x11] = 'Woodworking',  -- W
 }
-local CRAFT_CHORD_SECONDS = 3
-local craft_chord_armed = false
-local craft_chord_generation = 0
+local combo = {ctrl = false, alt = false, p = false, used = false}
 local active_craft = nil   -- e.g. 'CRAFT_Cooking' after a craft unpack, until it's packed again
 
 local storing_items = false
@@ -1123,19 +1122,6 @@ windower.register_event('addon command', function(...)
         if running then
             notice('A run is in progress; the new setting applies from its next trade.')
         end
-    elseif commands[1] == 'craftkey' then
-        -- LINKTRI MODIFICATION (v0.0.1.11): arm the Ctrl+Alt+C chord for the next letter
-        craft_chord_armed = true
-        craft_chord_generation = craft_chord_generation + 1
-        local my_gen = craft_chord_generation
-        notice('Crafting gear: press A Alchemy, B Bone, C Cloth, K Cooking, F Fishing, G Gold, L Leather, S Smithing, W Wood (Esc cancels)')
-        coroutine.schedule(function()
-            if craft_chord_armed and my_gen == craft_chord_generation then
-                craft_chord_armed = false
-                notice('Crafting gear: no craft picked.')
-            end
-        end, CRAFT_CHORD_SECONDS)
-        return
     elseif commands[1] == 'craft' then
         -- LINKTRI MODIFICATION (v0.0.1.11): //po craft <name> unpacks that crafting list
         local wanted = arg2 or ''
@@ -1171,7 +1157,7 @@ windower.register_event('addon command', function(...)
         notice(' "all" pulls slips from Satchel/Sack/Case and stores from Wardrobes; retrieved gear goes to Wardrobes only with stow on')
         notice(' unpack/repack finish by running //du lockstyle (job lockstyle set via DressUp) - LOCKSTYLE_AFTER_UNPACK')
         notice(' Keybinds: Ctrl+Alt+P = pack all | Ctrl+Alt+U = unpack all | Ctrl+Alt+R = repack all (edit KEYBINDS table to change)')
-        notice(' Crafting: Ctrl+Alt+C then A/B/C/K/F/G/L/S/W (or //po craft <name>) unpacks data/Name_CRAFT_<Craft>.lua; Ctrl+Alt+P then packs it back')
+        notice(' Crafting: hold Ctrl+Alt+P and press A/B/C/K/F/G/L/S/W (or //po craft <name>) to unpack data/Name_CRAFT_<Craft>.lua; Ctrl+Alt+P packs it back first')
     elseif commands[1] == 'export' or commands[1] == 'exp' then
         local str = 'return {\n'
         -- LINKTRI MODIFICATION: 'export all' scans every accessible bag instead of just inventory
@@ -1228,7 +1214,7 @@ windower.register_event('addon command', function(...)
                     -- LINKTRI MODIFICATION (v0.0.1.11): after a craft unpack, a plain 'pack all' packs the crafting gear
                     if active_craft and handled_commands.store:contains(commands[1]) then
                         commands[2] = active_craft
-                        notice('Packing your crafting gear (%s). Ctrl+Alt+P again afterward packs your job gear.':format(active_craft:sub(7)))
+                        notice('Packing your crafting gear (%s) first. Ctrl+Alt+P again packs your job gear.':format(active_craft:sub(7)))
                     end
                 else
                     commands[2] = commands[2] or player.main_job
@@ -1286,28 +1272,47 @@ end)
 
 -- LINKTRI MODIFICATION: register/release the continuous-mode keybinds with the addon lifecycle
 windower.register_event('load', function()
+    -- v0.0.1.11: Ctrl+Alt+P moved to the keyboard handler; clear binds left by older versions
+    windower.send_command('unbind ^!p')
+    windower.send_command('unbind ^!c')
     for key, command in pairs(KEYBINDS) do
         windower.send_command('bind %s %s':format(key, command))
     end
     debug_log('DEBUG: keybinds registered')
 end)
 
--- LINKTRI MODIFICATION (v0.0.1.11): the letter after Ctrl+Alt+C picks the craft (that key press is blocked)
+-- LINKTRI MODIFICATION (v0.0.1.11): Ctrl+Alt+P handled here instead of a bind.
+--   Hold Ctrl+Alt+P and press a craft letter -> unpack that craft's gear right away.
+--   Let go of P without pressing a letter -> 'pack all' right away (crafting gear first if it's out).
+-- The P and letter presses are blocked so they don't reach the game or chat.
+local DIK_CTRL = {[0x1D] = true, [0x9D] = true}
+local DIK_ALT = {[0x38] = true, [0xB8] = true}
+local DIK_P = 0x19
 windower.register_event('keyboard', function(dik, pressed, flags, blocked)
-    if not craft_chord_armed or not pressed or blocked then return end
-    if dik == 0x1D or dik == 0x9D or dik == 0x38 or dik == 0xB8 or dik == 0x2A or dik == 0x36 then return end -- Ctrl/Alt/Shift
-    craft_chord_armed = false
-    if dik == 0x01 then -- Esc
-        notice('Crafting gear: cancelled.')
+    if DIK_CTRL[dik] then combo.ctrl = pressed return end
+    if DIK_ALT[dik] then combo.alt = pressed return end
+    if dik == DIK_P then
+        if pressed then
+            if combo.p then return true end                 -- key repeat while held
+            if combo.ctrl and combo.alt and not blocked then
+                combo.p = true
+                combo.used = false
+                return true
+            end
+        elseif combo.p then
+            combo.p = false
+            if not combo.used then windower.send_command('po pack all') end
+            return true
+        end
+        return
+    end
+    if combo.p and CRAFT_KEYS[dik] then
+        if pressed and not combo.used then
+            combo.used = true
+            windower.send_command('po unpack CRAFT_%s all':format(CRAFT_KEYS[dik]))
+        end
         return true
     end
-    local name = CRAFT_KEYS[dik]
-    if not name then
-        notice('Crafting gear: that key isn\'t a craft, cancelled.')
-        return true
-    end
-    windower.send_command('po unpack CRAFT_%s all':format(name))
-    return true
 end)
 
 windower.register_event('unload', function()

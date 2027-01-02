@@ -196,19 +196,18 @@ restored from the commit history.
 
 Crafting gear has its own lists: `data/<Name>_CRAFT_<Craft>.lua` (for example `Linktri_CRAFT_Cooking.lua`).
 
-| Keys | Craft |
-|---|---|
-| Ctrl+Alt+C, then **A** | Alchemy |
-| Ctrl+Alt+C, then **B** | Bonecraft |
-| Ctrl+Alt+C, then **C** | Clothcraft |
-| Ctrl+Alt+C, then **K** | Cooking (K, because C is Clothcraft) |
-| Ctrl+Alt+C, then **F** | Fishing |
-| Ctrl+Alt+C, then **G** | Goldsmithing |
-| Ctrl+Alt+C, then **L** | Leathercraft |
-| Ctrl+Alt+C, then **S** | Smithing |
-| Ctrl+Alt+C, then **W** | Woodworking |
+**Unpack:** hold **Ctrl+Alt+P** and press the craft's letter. It starts the moment you press the letter.
 
-- Press Ctrl+Alt+C, then the letter within 3 seconds. Esc cancels. The letter doesn't reach the game or chat.
-- `//po craft cooking` (or any craft name, or just its first letters) does the same from chat.
-- After a crafting list is unpacked, **Ctrl+Alt+P packs the crafting gear** instead of your job gear. Press it again afterward to pack your job gear as usual.
+| Letter | Craft | Letter | Craft |
+|---|---|---|---|
+| A | Alchemy | G | Goldsmithing |
+| B | Bonecraft | L | Leathercraft |
+| C | Clothcraft | S | Smithing |
+| K | Cooking (C is Clothcraft) | W | Woodworking |
+| F | Fishing | | |
+
+**Pack:** press and release **Ctrl+Alt+P** on its own. If crafting gear is out, that press packs the crafting gear; the next Ctrl+Alt+P packs your job gear as usual.
+
+- Ctrl+Alt+P now packs when you let go of P (so the craft letters can work), with no waiting.
+- `//po craft cooking` (or any craft name, or just its first letters) unpacks from chat.
 - Unpacking a crafting list doesn't change your lockstyle.
