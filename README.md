@@ -196,7 +196,7 @@ restored from the commit history.
 
 Crafting gear has its own lists: `data/<Name>_CRAFT_<Craft>.lua` (for example `Linktri_CRAFT_Cooking.lua`).
 
-**Unpack:** hold **Ctrl+Alt+P** and press the craft's letter. It starts the moment you press the letter.
+**Unpack:** hold **Ctrl+Alt+U** and press the craft's letter. It starts the moment you press the letter.
 
 | Letter | Craft | Letter | Craft |
 |---|---|---|---|
@@ -208,6 +208,6 @@ Crafting gear has its own lists: `data/<Name>_CRAFT_<Craft>.lua` (for example `L
 
 **Pack:** press and release **Ctrl+Alt+P** on its own. If crafting gear is out, that press packs the crafting gear; the next Ctrl+Alt+P packs your job gear as usual.
 
-- Ctrl+Alt+P now packs when you let go of P (so the craft letters can work), with no waiting.
+- Ctrl+Alt+U on its own still unpacks your job gear; it now fires when you let go of U (so the craft letters can work), with no waiting.
 - `//po craft cooking` (or any craft name, or just its first letters) unpacks from chat.
 - Unpacking a crafting list doesn't change your lockstyle.
