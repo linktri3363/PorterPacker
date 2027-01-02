@@ -190,3 +190,25 @@ restored from the commit history.
   `slip_used` moved into its loop, nil guard before slip `retrieve_items` call.
 - **Earlier (Linktri base)** — Debug system, Odyssey Lobby zone support
   ([279]/[298] = 13), keypress-based auto-confirmation for stores.
+
+
+## Crafting gear (v0.0.1.11)
+
+Crafting gear has its own lists: `data/<Name>_CRAFT_<Craft>.lua` (for example `Linktri_CRAFT_Cooking.lua`).
+
+| Keys | Craft |
+|---|---|
+| Ctrl+Alt+C, then **A** | Alchemy |
+| Ctrl+Alt+C, then **B** | Bonecraft |
+| Ctrl+Alt+C, then **C** | Clothcraft |
+| Ctrl+Alt+C, then **K** | Cooking (K, because C is Clothcraft) |
+| Ctrl+Alt+C, then **F** | Fishing |
+| Ctrl+Alt+C, then **G** | Goldsmithing |
+| Ctrl+Alt+C, then **L** | Leathercraft |
+| Ctrl+Alt+C, then **S** | Smithing |
+| Ctrl+Alt+C, then **W** | Woodworking |
+
+- Press Ctrl+Alt+C, then the letter within 3 seconds. Esc cancels. The letter doesn't reach the game or chat.
+- `//po craft cooking` (or any craft name, or just its first letters) does the same from chat.
+- After a crafting list is unpacked, **Ctrl+Alt+P packs the crafting gear** instead of your job gear. Press it again afterward to pack your job gear as usual.
+- Unpacking a crafting list doesn't change your lockstyle.
